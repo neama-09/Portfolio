@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neama MT - Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- React and ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+      .animate-fade-in {
+          animation: fadeIn 1s ease-in-out;
+      }
+      @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-pulse-light {
+          animation: pulse-light 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+      @keyframes pulse-light {
+          0%, 100% { box-shadow: 0 0 0 0px rgba(59, 130, 246, 0.7); }
+          50% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+      }
+    </style>
+</head>
+<body class="bg-slate-900 text-gray-100 font-sans leading-relaxed">
+
+    <!-- The root element for React to render into -->
+    <div id="root"></div>
+
+    <!-- Your React Component -->
+    <script type="text/babel">
+    const App = () => {
+      const [isNavOpen, setIsNavOpen] = React.useState(false);
+      
+      const handleScroll = (e) => {
+        e.preventDefault();
+        const targetId = e.currentTarget.getAttribute("href").substring(1);
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop,
+            behavior: "smooth",
+          });
+          setIsNavOpen(false);
+        }
+      };
+      
+      React.useEffect(() => {
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+          link.addEventListener('click', handleScroll);
+        });
+    
+        return () => {
+          navLinks.forEach(link => {
+            link.removeEventListener('click', handleScroll);
+          });
+        };
+      }, []);
+
+      return (
+        <div className="bg-slate-900 text-gray-100 font-sans leading-relaxed">
+          {/* Header Section */}
+          <header className="fixed top-0 left-0 w-full z-50 bg-slate-900/80 backdrop-blur-sm">
+            <div className="container mx-auto px-4 py-4 flex justify-between items-center">
+              <a href="#hero" className="text-2xl font-bold text-cyan-400">Neama MT</a>
+              
+              {/* Desktop Navigation */}
+              <nav className="hidden md:flex space-x-6">
+                <a href="#about" className="nav-link text-lg text-gray-300 hover:text-cyan-400 transition-colors">About</a>
+                <a href="#skills" className="nav-link text-lg text-gray-300 hover:text-cyan-400 transition-colors">Skills</a>
+                <a href="#projects" className="nav-link text-lg text-gray-300 hover:text-cyan-400 transition-colors">Projects</a>
+                                <a href="#experience" className="nav-link text-lg text-gray-300 hover:text-cyan-400 transition-colors">Experience</a>
+                <a href="#contact" className="nav-link text-lg text-gray-300 hover:text-cyan-400 transition-colors">Contact</a>
+              </nav>
+
+              {/* Mobile Navigation Button */}
+              <button onClick={() => setIsNavOpen(!isNavOpen)} className="md:hidden text-gray-300 text-2xl focus:outline-none">
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+              </button>
+            </div>
+            
+            {/* Mobile Navigation Menu */}
+            {isNavOpen && (
+              <nav className="md:hidden flex flex-col items-center bg-slate-900/90 py-4 space-y-4 transition-all duration-300 ease-in-out">
+                <a href="#about" className="nav-link w-full text-center py-2 text-lg text-gray-300 hover:text-cyan-400 transition-colors" onClick={() => setIsNavOpen(false)}>About</a>
+                <a href="#skills" className="nav-link w-full text-center py-2 text-lg text-gray-300 hover:text-cyan-400 transition-colors" onClick={() => setIsNavOpen(false)}>Skills</a>
+                <a href="#projects" className="nav-link w-full text-center py-2 text-lg text-gray-300 hover:text-cyan-400 transition-colors" onClick={() => setIsNavOpen(false)}>Projects</a>
+                             <a href="#experience" className="nav-link w-full text-center py-2 text-lg text-gray-300 hover:text-cyan-400 transition-colors" onClick={() => setIsNavOpen(false)}>Experience</a>
+                <a href="#contact" className="nav-link w-full text-center py-2 text-lg text-gray-300 hover:text-cyan-400 transition-colors" onClick={() => setIsNavOpen(false)}>Contact</a>
+              </nav>
+            )}
+          </header>
+
+          {/* Hero Section */}
+          <section id="hero" className="min-h-screen flex flex-col md:flex-row items-center justify-center p-8 pt-24 md:pt-16 space-y-8 md:space-y-0 md:space-x-12 max-w-7xl mx-auto">
+            <div className="text-center md:text-left flex-1 animate-fade-in">
+              <h1 className="text-5xl md:text-6xl font-extrabold text-white">
+                Hi, I'm <span className="text-cyan-400">Neama MT</span>
+              </h1>
+              <p className="text-2xl font-semibold text-gray-300 my-2">
+                An Aspiring Software Professional
+              </p>
+              <p className="text-lg text-gray-400 mt-4 max-w-lg mx-auto md:mx-0">
+                Aspiring software professional seeking to contribute to a dynamic and reputed organization where I can apply my technical expertise and innovative mindset.
+              </p>
+              <div className="flex justify-center md:justify-start space-x-4 mt-6">
+                <a href="https://github.com/neama-09" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-gray-300 hover:text-cyan-400 transition-colors">
+                  <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.418 2.864 8.163 6.826 9.497.5.092.682-.218.682-.483 0-.237-.009-.865-.015-1.707-2.782.603-3.37-1.34-3.37-1.34-.454-1.157-1.11-1.465-1.11-1.465-.908-.618.069-.606.069-.606 1.006.07 1.532 1.03 1.532 1.03.89 1.528 2.338 1.085 2.903.829.09-.64.349-1.085.635-1.334-2.22-.253-4.555-1.11-4.555-4.943 0-1.09.39-1.986 1.03-2.69-.104-.253-.448-1.272.098-2.656 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844a9.57 9.57 0 012.502.338c1.909-1.294 2.748-1.025 2.748-1.025.546 1.384.202 2.403.098 2.656.64.704 1.028 1.6 1.028 2.69 0 3.842-2.339 4.686-4.562 4.935.359.308.678.917.678 1.846 0 1.334-.012 2.416-.012 2.747 0 .268.18.579.688.482C19.148 20.17 22 16.425 22 12.017 22 6.484 17.522 2 12 2z" clipRule="evenodd" /></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/neama-mt-042835256" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-gray-300 hover:text-cyan-400 transition-colors">
+                  <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22 0H2C0.895 0 0 0.895 0 2v20c0 1.105 0.895 2 2 2h20c1.105 0 2-0.895 2-2V2c0-1.105-0.895-2-2-2zM8 19H5V8h3v11zM6.5 6.5c-0.828 0-1.5-0.672-1.5-1.5S5.672 3.5 6.5 3.5 8 4.172 8 5s-0.672 1.5-1.5 1.5zM19 19h-3v-5c0-1.29-.61-1.85-1.428-1.85-0.887 0-1.572 0.63-1.572 1.85v5h-3V8h3v1.65c0.69-0.89 1.63-1.65 3.23-1.65 2.513 0 4.27 1.6 4.27 5z" /></svg>
+                </a>
+              </div>
+              <a href="#contact" className="mt-6 inline-block bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 px-6 rounded-full transition-colors">Let's Connect</a>
+            </div>
+            <div className="relative w-72 h-72 rounded-full overflow-hidden border-4 border-cyan-400 shadow-lg animate-pulse-light">
+              <img 
+                src="NEAMA.jpg"
+                alt="Neama MT"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </section>
+
+          {/* About Me Section */}
+          <section id="about" className="py-20 px-8 bg-slate-800">
+            <div className="container mx-auto max-w-4xl text-center">
+              <h2 className="text-4xl font-extrabold text-cyan-400 mb-8 relative after:absolute after:bottom-[-10px] after:left-1/2 after:transform after:-translate-x-1/2 after:w-16 after:h-1 after:bg-cyan-400 after:rounded">About Me</h2>
+              <p className="text-lg text-gray-300">
+                Committed to delivering excellence, I aim to align my professional goals with the company's vision, driving success through collaboration and continuous learning.
+              </p>
+              <h3 className="text-2xl font-bold text-gray-200 mt-12 mb-4">Areas of Interest</h3>
+              <ul className="flex flex-wrap justify-center gap-4">
+                {['Python Programming', 'Ethical Hacking', 'Cyber Security', 'Web Development', 'Android App Development'].map((interest, index) => (
+                  <li key={index} className="bg-gray-700 text-gray-200 px-4 py-2 rounded-full transition-transform hover:scale-105">
+                    {interest}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          {/* Skills Section */}
+          <section id="skills" className="py-20 px-8 bg-slate-900">
+            <div className="container mx-auto max-w-4xl text-center">
+              <h2 className="text-4xl font-extrabold text-cyan-400 mb-8 relative after:absolute after:bottom-[-10px] after:left-1/2 after:transform after:-translate-x-1/2 after:w-16 after:h-1 after:bg-cyan-400 after:rounded">My Skills</h2>
+              <div className="flex flex-col md:flex-row justify-center items-center gap-8">
+                <div className="bg-slate-800 p-8 rounded-xl shadow-lg w-full md:w-1/2 transition-transform hover:scale-105">
+                  <h3 className="text-2xl font-bold text-gray-200 mb-4">Technical Skills</h3>
+                  <ul className="list-disc list-inside text-left text-gray-300 space-y-2">
+                    <li><strong className="text-white">Programming Languages:</strong> Python, C, Java, HTML, SQL</li>
+                    <li><strong className="text-white">Operating Systems:</strong> Windows, Linux</li>
+                  </ul>
+                </div>
+                <div className="bg-slate-800 p-8 rounded-xl shadow-lg w-full md:w-1/2 transition-transform hover:scale-105">
+                  <h3 className="text-2xl font-bold text-gray-200 mb-4">Soft Skills</h3>
+                  <ul className="list-disc list-inside text-left text-gray-300 space-y-2">
+                    <li>Team Work</li>
+                    <li>Time Management</li>
+                    <li>Communication Skills</li>
+                    <li>Adaptability</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Projects Section */}
+          <section id="projects" className="py-20 px-8 bg-slate-800">
+            <div className="container mx-auto max-w-6xl">
+              <h2 className="text-4xl font-extrabold text-cyan-400 mb-8 text-center relative after:absolute after:bottom-[-10px] after:left-1/2 after:transform after:-translate-x-1/2 after:w-16 after:h-1 after:bg-cyan-400 after:rounded">Featured Projects</h2>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {/* Project Card 1 */}
+                <div className="bg-slate-700 p-6 rounded-xl shadow-lg transition-transform hover:scale-105">
+                  <h3 className="text-xl font-bold text-white mb-2">LUMINET: A MESSAGING APP FOR INTRANET</h3>
+                  <p className="text-gray-300 text-sm">
+                    A messaging application designed for secure communication over intranet that ensures uninterrupted communication in environments without internet.
+                  </p>
+                  <div className="mt-4 text-sm text-gray-400 space-y-1">
+                    <p><strong>Team Size:</strong> 4</p>
+                    <p><strong>Duration:</strong> 6 Months</p>
+                    <p><strong>Technologies Used:</strong> Python, Android Studio</p>
+                  </div>
+                  <a href="https://github.com/neama-09" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-cyan-400 hover:text-cyan-500 font-semibold transition-colors">
+                    View on GitHub <i className="ml-1 fas fa-external-link-alt"></i>
+                  </a>
+                </div>
+                
+                {/* Project Card 2 */}
+                <div className="bg-slate-700 p-6 rounded-xl shadow-lg transition-transform hover:scale-105">
+                  <h3 className="text-xl font-bold text-white mb-2">HOSTEL MANAGEMENT SYSTEM</h3>
+                  <p className="text-gray-300 text-sm">
+                    A web application that centralizes information on hostel students and wardens.
+                  </p>
+                  <div className="mt-4 text-sm text-gray-400 space-y-1">
+                    <p><strong>Team Size:</strong> 4</p>
+                    <p><strong>Duration:</strong> 6 Months</p>
+                    <p><strong>Technologies Used:</strong> HTML, CSS, Visual Studio Code</p>
+                  </div>
+                  <a href="https://github.com/neama-09" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-cyan-400 hover:text-cyan-500 font-semibold transition-colors">
+                    View on GitHub <i className="ml-1 fas fa-external-link-alt"></i>
+                  </a>
+                </div>
+                
+                {/* Project Card 3 */}
+                <div className="bg-slate-700 p-6 rounded-xl shadow-lg transition-transform hover:scale-105">
+                  <h3 className="text-xl font-bold text-white mb-2">ORION WEBSITE ON ECLIPSES</h3>
+                  <p className="text-gray-300 text-sm">
+                    A user-friendly website that explains the mechanics of eclipses and its related aspects.
+                  </p>
+                  <div className="mt-4 text-sm text-gray-400 space-y-1">
+                    <p><strong>Team Size:</strong> 6</p>
+                    <p><strong>Duration:</strong> 1 Week</p>
+                    <p><strong>Technologies Used:</strong> HTML, CSS, Visual Studio Code</p>
+                  </div>
+                  <a href="https://github.com/neama-09" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-cyan-400 hover:text-cyan-500 font-semibold transition-colors">
+                    View on GitHub <i className="ml-1 fas fa-external-link-alt"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+      
+          {/* Experience & Achievements Section */}
+          <section id="experience" className="py-20 px-8 bg-slate-800">
+            <div className="container mx-auto max-w-6xl text-center">
+              <h2 className="text-4xl font-extrabold text-cyan-400 mb-8 relative after:absolute after:bottom-[-10px] after:left-1/2 after:transform after:-translate-x-1/2 after:w-16 after:h-1 after:bg-cyan-400 after:rounded">Internships & Achievements</h2>
+              <div className="flex flex-col md:flex-row justify-center gap-8">
+                <div className="bg-slate-700 p-8 rounded-xl shadow-lg w-full md:w-1/2 transition-transform hover:scale-105">
+                  <h3 className="text-2xl font-bold text-white mb-4 border-b border-gray-500 pb-2">Internships</h3>
+                  <ul className="list-disc list-inside text-left text-gray-300 space-y-2">
+                    <li>Internship on Machine Learning at ICT Academy for a period of 1 Month</li>
+                    <li>Internship on Python at Revertech IT Solutions for a period of 7 Days</li>
+                    <li>Internship on Ethical Hacking at Kaashiv Infotech for a period of 5 Days</li>
+                  </ul>
+                </div>
+                <div className="bg-slate-700 p-8 rounded-xl shadow-lg w-full md:w-1/2 transition-transform hover:scale-105">
+                  <h3 className="text-2xl font-bold text-white mb-4 border-b border-gray-500 pb-2">Achievements & Publications</h3>
+                  <ul className="list-disc list-inside text-left text-gray-300 space-y-2">
+                    <li>Achieved Elite certificate by scoring 68% in the NPTEL certification exam on "Ethical Hacking".</li>
+                    <li>Awarded the "Galactic Problem Solver Award" in NASA SPACE APPS CHALLENGE.</li>
+                    <li>"THE MODERN FEMINISM" Essay got published on our College Magazine TRIZENDA in the year 2023.</li>
+                    <li>"ETHICAL HACKING- IMPORTANCE, ISSUES AND SCOPES" - Technical Review published on our Department Magazine in the year 2024.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Contact Section */}
+          <footer id="contact" className="py-12 px-8 bg-slate-950 text-center">
+            <div className="container mx-auto max-w-4xl">
+              <h3 className="text-3xl font-bold text-cyan-400 mb-4">Get in Touch</h3>
+              <p className="text-gray-300 text-lg">
+                I'm always open to new opportunities and collaborations. Feel free to reach out!
+              </p>
+              <div className="flex flex-col md:flex-row justify-center items-center gap-6 my-8 text-lg">
+                <a href="mailto:neama09@gmail" className="text-gray-300 hover:text-cyan-400 transition-colors flex items-center space-x-2">
+                  <i className="fas fa-envelope"></i>
+                  <span>neama09@gmail</span>
+                </a>
+                <a href="tel:+919037597005" className="text-gray-300 hover:text-cyan-400 transition-colors flex items-center space-x-2">
+                  <i className="fas fa-phone"></i>
+                  <span>+91 9037597005</span>
+                </a>
+              </div>
+              <div className="flex justify-center space-x-4">
+                <a href="https://github.com/neama-09" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-gray-300 hover:text-cyan-400 transition-colors">
+                  <i className="fab fa-github text-3xl"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/neama-mt-042835256" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-gray-300 hover:text-cyan-400 transition-colors">
+                  <i className="fab fa-linkedin-in text-3xl"></i>
+                </a>
+              </div>
+              <p className="text-sm text-gray-500 mt-8">&copy; 2024 Neama MT. All Rights Reserved.</p>
+            </div>
+          </footer>
+        </div>
+      );
+    };
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
